@@ -4,7 +4,7 @@ import { Footer } from '@/components/layout/footer'
 import { pageMetadata } from '@/lib/seo'
 import { SeoPage } from '@/components/seo-page'
 
-export const metadata = pageMetadata('/avalie', 'Avalie sua experiência com a Vero Gusto', 'Compartilhe sua experiência em um evento Vero Gusto. Acesse o perfil no Google ou converse diretamente com a equipe pelo WhatsApp.')
+export const metadata = pageMetadata('/avalie', 'Avalie sua experiência com a Vero Gusto', 'Compartilhe sua experiência em um evento Vero Gusto. Acesse o perfil no Google ou converse diretamente com a equipe pelo WhatsApp.', { noindex: true })
 
 export default function AvaliePage() {
   return <div className="min-h-screen bg-background">

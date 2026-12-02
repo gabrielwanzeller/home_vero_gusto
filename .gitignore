@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Vídeos originais e thumbs em PNG ficam só no computador.
+# Os vídeos do site são servidos pelo Bunny (player.mediadelivery.net).
+public/videos/**/*.mov
+public/videos/**/*.MOV
+public/videos/**/*.mp4
+public/videos/**/*.MP4
+public/videos/**/*.png
+public/images/favicon/favicon copy.png

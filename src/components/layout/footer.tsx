@@ -1,71 +1,57 @@
-import { Instagram } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { Instagram } from "lucide-react"
+import { business, whatsappUrl } from "@/lib/business"
+import { regions } from "@/lib/regions"
 
 export function Footer() {
   return (
-    <footer className="bg-zinc-950 text-white border-t-4 border-foreground pt-12 pb-8">
-      <div className="container mx-auto px-4 md:px-6">
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 mb-12">
-           {/* Brand */}
-           <div className="space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-             <Link href="/" className="inline-block transition-opacity hover:opacity-90">
-               <Image 
-                 src="/images/logo-vero-gusto/logo-white.png"
-                 alt="Vero Gusto Logo"
-                 width={160}
-                 height={40}
-                 className="h-12 md:h-16 w-auto object-contain"
-               />
-             </Link>
-             <p className="text-zinc-400 text-sm max-w-xs mx-auto md:mx-0">
-               Rodízio de pizza artesanal para eventos em Brasília – DF.
-             </p>
-             <p className="text-zinc-400 text-sm max-w-xs mx-auto md:mx-0">
-               CNPJ: 55.461.568/0001-00
-             </p>
-           </div>
-
-           {/* Contact */}
-           <div className="space-y-4 text-center">
-              <h3 className="font-display font-bold text-lg uppercase tracking-wider text-zinc-500">
-                Contato
-              </h3>
-              <div className="space-y-2">
-                 <p className="font-bold text-lg hover:text-primary transition-colors cursor-pointer">
-                  <a href="https://wa.me/5561983202467" target="_blank" rel="noopener noreferrer">+55 (61) 98320-2467</a>
-                 </p>
-                 <p className="text-zinc-400">Atendimento pelo WhatsApp</p>
-              </div>
-           </div>
-
-           {/* Social */}
-           <div className="space-y-4 text-center md:text-right flex flex-col items-center md:items-end">
-              <h3 className="font-display font-bold text-lg uppercase tracking-wider text-zinc-500">
-                Redes Sociais
-              </h3>
-              <Link 
-                href="https://www.instagram.com/verogusto.eventos/" 
-                target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors group"
-              >
-                <Instagram className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                <span>@verogusto.eventos</span>
-              </Link>
-           </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <nav aria-label="Links do rodapé" className="flex flex-wrap justify-center gap-x-6 gap-y-3 mb-8 text-sm font-bold">
-          <Link href="/cardapio">Cardápio</Link><Link href="/orcamento">Orçamento</Link><Link href="/tipos-de-evento">Tipos de evento</Link><Link href="/avalie">Avalie sua experiência</Link>
-        </nav>
-        <div className="border-t border-zinc-800 pt-8 text-center">
-          <p className="text-sm text-zinc-500">
-            © 2026 Vero Gusto. Todos os direitos reservados.
+    <footer className="bg-ink text-white/80">
+      <div className="container-page grid gap-12 py-16 md:grid-cols-12 md:py-20">
+        <div className="space-y-5 md:col-span-4">
+          <Link href="/" className="relative block h-12 w-40" aria-label={`${business.name} — página inicial`}>
+            <Image src="/images/logo-vero-gusto/logo-white.png" alt="" fill sizes="160px" className="object-contain object-left" />
+          </Link>
+          <p className="max-w-xs text-[0.95rem] leading-relaxed text-white/65">
+            Rodízio de pizza em domicílio para eventos em Brasília, no Distrito Federal e Entorno. Forno, equipe e pizzas assadas no local.
           </p>
+          <p className="text-sm text-white/45">CNPJ {business.cnpj}</p>
         </div>
 
+        <nav aria-label="Páginas" className="md:col-span-2">
+          <h2 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Site</h2>
+          <ul className="space-y-2.5 text-[0.95rem]">
+            <li><Link className="hover:text-white" href="/cardapio">Cardápio</Link></li>
+            <li><Link className="hover:text-white" href="/orcamento">Orçamento</Link></li>
+            <li><Link className="hover:text-white" href="/eventos">Eventos realizados</Link></li>
+            <li><Link className="hover:text-white" href="/tipos-de-evento">Tipos de evento</Link></li>
+            <li><Link className="hover:text-white" href="/#perguntas">Perguntas frequentes</Link></li>
+            <li><Link className="hover:text-white" href="/avalie">Avalie sua experiência</Link></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Regiões atendidas" className="md:col-span-3">
+          <h2 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Regiões</h2>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[0.95rem] md:grid-cols-1">
+            {regions.map(region => (
+              <li key={region.slug}><Link className="hover:text-white" href={`/regioes/${region.slug}`}>Pizza {region.preposition} {region.name}</Link></li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="space-y-4 md:col-span-3">
+          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-white/45">Contato</h2>
+          <a href={whatsappUrl("Olá! Vim pelo site da Vero Gusto.")} target="_blank" rel="noopener noreferrer" data-gtm="click_contact" data-placement="footer" className="block font-serif text-2xl text-white hover:text-crust">
+            {business.phone}
+          </a>
+          <p className="text-sm text-white/55">Atendimento pelo WhatsApp. {business.productionBaseText}</p>
+          <a href={business.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
+            <Instagram className="size-5" aria-hidden="true" /> @verogusto.eventos
+          </a>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="container-page py-6 text-sm text-white/40">© {new Date().getFullYear()} Vero Gusto. Todos os direitos reservados.</p>
       </div>
     </footer>
   )

@@ -1,25 +1,21 @@
-"use client"
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon"
+import { whatsappUrl } from "@/lib/business"
 
-import { MessageCircle } from "lucide-react"
+const url = whatsappUrl("Olá! Vim pelo site da Vero Gusto e quero consultar disponibilidade para meu evento.")
 
 export function FloatingWhatsApp() {
-  const whatsappNumber = "5561983202467" // Use actual number if available or generic link
-  const message = encodeURIComponent("Olá! Vim pelo site da Vero Gusto e quero consultar disponibilidade para meu evento")
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`
-
   return (
     <a
-      href={whatsappUrl}
+      href={url}
       aria-label="Falar com a Vero Gusto no WhatsApp"
       target="_blank"
-      data-gtm="click_contact"
       rel="noopener noreferrer"
-      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex items-center gap-2 bg-brand-green text-white px-4 md:px-5 py-3 rounded-full shadow-[2px_2px_0px_0px_rgba(20,23,26,1)] md:shadow-[4px_4px_0px_0px_rgba(20,23,26,1)] hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(20,23,26,1)] md:hover:shadow-[6px_6px_0px_0px_rgba(20,23,26,1)] transition-[transform,box-shadow] duration-300 border-2 border-foreground group animate-in fade-in slide-in-from-bottom-5"
+      data-gtm="click_contact"
+      data-placement="floating"
+      className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-brand-green px-4 py-3 text-white shadow-lift transition-transform duration-200 hover:-translate-y-0.5 md:bottom-6 md:right-6 md:px-5"
     >
-      <MessageCircle className="w-6 h-6 fill-current" />
-      <span className="font-bold text-sm md:text-base uppercase tracking-wider hidden sm:inline-block">
-        Fale Conosco
-      </span>
+      <WhatsAppIcon className="size-6" />
+      <span className="hidden text-sm font-semibold sm:inline">WhatsApp</span>
     </a>
   )
 }

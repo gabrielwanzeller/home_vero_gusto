@@ -4,7 +4,7 @@ import Link from "next/link"
 import { pageMetadata } from "@/lib/seo"
 import { SeoPage } from "@/components/seo-page"
 
-export const metadata = pageMetadata('/linktree', 'Links e contato da Vero Gusto', 'Encontre os canais oficiais da Vero Gusto: orçamento pelo WhatsApp, cardápio, Instagram e avaliações.')
+export const metadata = pageMetadata('/linktree', 'Links e contato da Vero Gusto', 'Encontre os canais oficiais da Vero Gusto: orçamento pelo WhatsApp, cardápio, Instagram e avaliações.', { noindex: true })
 
 export default function LinktreePage() {
   return (

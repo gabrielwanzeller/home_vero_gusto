@@ -1,84 +1,50 @@
 @import "tailwindcss";
 
-
-
+/*
+ * Vero Gusto v2 — "cantina moderna"
+ * Creme de farinha, vermelho tomate, verde manjericão e tinta quente.
+ */
 :root {
   /* === BASE === */
-  --background: #ffffff;
-  --foreground: #14171a;
+  --background: #fbf6ee;        /* creme */
+  --foreground: #231a15;        /* tinta quente */
 
-  /* === CARD === */
-  --card: #ffffff;
-  --card-foreground: #14171a;
+  --card: #fffdf9;
+  --card-foreground: #231a15;
+  --popover: #fffdf9;
+  --popover-foreground: #231a15;
 
-  /* === POPOVER / DROPDOWN / TOOLTIP === */
-  --popover: #ffffff;
-  --popover-foreground: #14171a;
-
-  /* === PRIMARY (Vero Gusto Red) === */
-  --primary: #DC2626; 
+  /* === MARCA === */
+  --primary: #c2361f;           /* tomate — 5,4:1 com branco */
+  --primary-hover: #a52c18;
   --primary-foreground: #ffffff;
-
-  /* === BRAND ACCENT (Vero Gusto Green - Details & Badges) === */
-  --brand-green: #00601F;
+  --brand-green: #2e5a3a;       /* manjericão */
   --brand-green-foreground: #ffffff;
+  --crust: #d9a441;             /* crosta dourada (detalhes) */
 
-  /* === SECONDARY === */
-  --secondary: #f5f8fa;
-  --secondary-foreground: #14171a;
+  /* === APOIO === */
+  --secondary: #f3e9da;         /* farinha */
+  --secondary-foreground: #231a15;
+  --muted: #efe5d6;
+  --muted-foreground: #6b5d53;  /* 5,8:1 sobre o creme */
+  --accent: #f3e9da;
+  --accent-foreground: #c2361f;
+  --ink: #1d1612;               /* faixas escuras */
 
-  /* === MUTED === */
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-
-  /* === ACCENT === */
-  --accent: #f5f8fa;
-  --accent-foreground: #DC2626;
-
-  /* === DESTRUCTIVE === */
   --destructive: #991b1b;
   --destructive-foreground: #ffffff;
 
-  /* === BORDERS & INPUTS === */
-  --border: #e1e8ed;
-  --input: #e1e8ed;
-  --ring: #DC2626;
+  --border: #e5d8c5;
+  --input: #dccdb8;
+  --ring: #c2361f;
+  --radius: 1rem;
 
-  /* === BORDER RADIUS === */
-  --radius: 0.5rem; /* Base radius for cards, buttons will use rounded-full utility where needed */
-
-  /* === SEMANTIC COLORS === */
-  --success: #16a34a;
+  --success: #2e5a3a;
   --success-foreground: #ffffff;
-  --warning: #e2af0e;
-  --warning-foreground: #14171a;
-  --info: #1d9bf0;
+  --warning: #d9a441;
+  --warning-foreground: #231a15;
+  --info: #2b6cb0;
   --info-foreground: #ffffff;
-}
-
-.dark {
-  /* High contrast dark mode for bold brands */
-  --background: #09090b;
-  --foreground: #ffffff;
-  --card: #09090b;
-  --card-foreground: #ffffff;
-  --popover: #09090b;
-  --popover-foreground: #ffffff;
-  --primary: #DC2626;
-  --primary-foreground: #ffffff;
-  --brand-green: #00601F;
-  --brand-green-foreground: #ffffff;
-  --secondary: #27272a;
-  --secondary-foreground: #ffffff;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --accent: #27272a;
-  --accent-foreground: #DC2626;
-  --destructive: #7f1d1d;
-  --destructive-foreground: #ffffff;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: #DC2626;
 }
 
 @theme inline {
@@ -89,9 +55,12 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-brand-green: var(--brand-green);
   --color-brand-green-foreground: var(--brand-green-foreground);
+  --color-crust: var(--crust);
+  --color-ink: var(--ink);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -104,7 +73,18 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Accordion Animations */
+  --font-serif: var(--font-heading), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  --shadow-soft: 0 1px 2px rgb(35 26 21 / 0.06), 0 8px 24px -8px rgb(35 26 21 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(35 26 21 / 0.06), 0 24px 48px -16px rgb(35 26 21 / 0.25);
+
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
 
@@ -118,43 +98,52 @@
   }
 }
 
-/* Custom utility classes for the "Bold" look */
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading), Georgia, serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--primary); color: #fff; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  summary::-webkit-details-marker { display: none; }
+}
+
 @layer utilities {
-  .font-display {
-    font-family: var(--font-heading), sans-serif;
+  /* Mantido por compatibilidade: agora é serifada e sem caixa alta. */
+  .font-display { font-family: var(--font-heading), Georgia, serif; }
+  .shadow-hard { box-shadow: var(--shadow-soft); }
+  .eyebrow {
+    font-family: var(--font-body), system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
+    color: var(--primary);
   }
-  .shadow-hard {
-    box-shadow: 4px 4px 0px 0px rgba(20, 23, 26, 1);
-  }
-  
-  /* Snaxx-style Red Mode Utilities */
-  .bg-brand-red {
-    background-color: var(--primary);
-    color: white;
-  }
-  
-  .text-on-red {
-    color: white;
-  }
-  
-  .border-on-red {
-    border-color: white;
-  }
+  .container-page { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .container-page { padding-inline: 2rem; } }
+  .section { padding-block: 4.5rem; }
+  @media (min-width: 768px) { .section { padding-block: 7rem; } }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body), sans-serif;
-}
-
-html { scroll-padding-top: 7rem; }
+html { scroll-padding-top: 6rem; scroll-behavior: smooth; }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }

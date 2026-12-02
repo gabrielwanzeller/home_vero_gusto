@@ -1,21 +1,38 @@
-import { Inter, Oswald } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { FloatingWhatsApp } from '@/components/layout/floating-whatsapp'
 import { Measurement } from '@/components/measurement'
 import { organizationGraph } from '@/lib/seo'
 import { business } from '@/lib/business'
 import Script from 'next/script'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 
-const fontBody = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
-const fontHeading = Oswald({ subsets: ['latin'], variable: '--font-heading', weight: ['600', '700'], display: 'swap' })
+// Fontes servidas pelo próprio site (sem depender do Google Fonts no build).
+const fontBody = localFont({
+  src: './fonts/inter-latin-wght.woff2',
+  variable: '--font-body',
+  weight: '100 900',
+  display: 'swap',
+})
+const fontHeading = localFont({
+  src: [
+    { path: './fonts/fraunces-latin-opsz.woff2', style: 'normal' },
+    { path: './fonts/fraunces-latin-opsz-italic.woff2', style: 'italic' },
+  ],
+  variable: '--font-heading',
+  weight: '100 900',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.url),
   title: { default: 'Rodízio de pizza para eventos em Brasília | Vero Gusto', template: '%s | Vero Gusto' },
-  description: 'Rodízio de pizza no estilo napolitano para eventos em Brasília, em todo o Distrito Federal e Entorno. Consulte disponibilidade e receba uma proposta.',
-  icons: { icon: '/images/favicon/favicon.png' },
+  description: 'Rodízio de pizza em domicílio para eventos em Brasília, no Distrito Federal e Entorno. Forno, equipe e pizzas assadas no local. Peça uma proposta.',
+  icons: { icon: '/images/favicon/favicon.png', apple: '/images/favicon/favicon.png' },
+  formatDetection: { telephone: false },
 }
+
+export const viewport: Viewport = { themeColor: '#fbf6ee' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -31,9 +48,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         `}</Script>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationGraph).replace(/</g, '\\u003c') }} />
         <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-WMKB8GZZ" height="0" width="0" style={{ display: 'none', visibility: 'hidden' }} /></noscript>
-          <Measurement />
-          {children}
-          <FloatingWhatsApp />
+        <Measurement />
+        {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   )

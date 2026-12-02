@@ -34,20 +34,20 @@ export function EventQuoteForm() {
   }
 
 
-  const inputClass = "w-full min-w-0 h-12 px-4 rounded-xl border-2 border-border bg-muted/50 focus:bg-white focus:border-primary text-base"
+  const inputClass = "w-full min-w-0 h-12 px-4 rounded-xl border border-input bg-background focus:bg-white focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-base"
 
   return (
-    <section id="solicitar" className="max-w-xl mx-auto rounded-2xl border-2 border-foreground bg-white p-6 md:p-8 shadow-hard space-y-6">
-      <h2 className="font-display text-3xl font-bold uppercase">Dados para sua proposta</h2>
+    <section id="solicitar" className="scroll-mt-28 rounded-[1.75rem] border border-border bg-card p-6 md:p-8 shadow-lift space-y-6">
+      <h2 className="text-3xl font-medium">Dados para sua proposta</h2>
       <p className="text-muted-foreground">Preencha os dados e continue no WhatsApp para conversar com a equipe. O envio não confirma disponibilidade ou reserva.</p>
         <form action="https://api.whatsapp.com/send/" method="get" onSubmit={handleSubmit} className="space-y-4">
           <input type="hidden" name="phone" value={business.whatsapp} /><input type="hidden" name="text" value={quoteTemplate} />
-          <div><label htmlFor="date" className="font-bold block mb-2">Data do evento</label><input id="date" name="date" type="date" required onInput={event => setDate(event.currentTarget.value)} onChange={event => setDate(event.target.value)} className={inputClass} /></div>
-          <div><label htmlFor="quantity" className="font-bold block mb-2">Quantidade de convidados</label><input id="quantity" name="quantity" type="number" inputMode="numeric" required min={minimum} max={business.capacityOnRequest} step="1" value={quantity} onChange={event => setQuantity(event.target.value)} aria-describedby="capacity-description" placeholder="Ex.: 40" className={inputClass} /><p id="capacity-description" className="mt-2 text-sm text-muted-foreground">{business.capacityText}</p>{Number(quantity) > business.capacity && <p role="status" className="mt-2 font-bold text-primary">Eventos de 101 a 110 pessoas dependem de avaliação da equipe e confirmação na proposta.</p>}</div>
-          <div><label htmlFor="location" className="font-bold block mb-2">Local do evento</label><input id="location" name="location" required maxLength={120} placeholder="Ex.: Águas Claras, Brasília" className={inputClass} /></div>
-          <div><label htmlFor="style" className="font-bold block mb-2">Tipo de evento</label><input id="style" name="style" required maxLength={120} placeholder="Ex.: aniversário ou confraternização" className={inputClass} /></div>
+          <div><label htmlFor="date" className="font-semibold block mb-2">Data do evento</label><input id="date" name="date" type="date" required onInput={event => setDate(event.currentTarget.value)} onChange={event => setDate(event.target.value)} className={inputClass} /></div>
+          <div><label htmlFor="quantity" className="font-semibold block mb-2">Quantidade de convidados</label><input id="quantity" name="quantity" type="number" inputMode="numeric" required min={minimum} max={business.capacityOnRequest} step="1" value={quantity} onChange={event => setQuantity(event.target.value)} aria-describedby="capacity-description" placeholder="Ex.: 40" className={inputClass} /><p id="capacity-description" className="mt-2 text-sm text-muted-foreground">{business.capacityText}</p>{Number(quantity) > business.capacity && <p role="status" className="mt-2 font-bold text-primary">Eventos de 101 a 110 pessoas dependem de avaliação da equipe e confirmação na proposta.</p>}</div>
+          <div><label htmlFor="location" className="font-semibold block mb-2">Local do evento</label><input id="location" name="location" required maxLength={120} placeholder="Ex.: Águas Claras, Brasília" className={inputClass} /></div>
+          <div><label htmlFor="style" className="font-semibold block mb-2">Tipo de evento</label><input id="style" name="style" required maxLength={120} placeholder="Ex.: aniversário ou confraternização" className={inputClass} /></div>
           {error && <p role="alert" className="font-bold text-red-700">{error}</p>}
-          <button type="submit" data-gtm="send_form_whatsapp" className="w-full min-h-14 rounded-full bg-primary text-white font-display font-bold text-lg uppercase px-5 py-3 shadow-hard focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Continuar no WhatsApp</button>
+          <button type="submit" data-gtm="send_form_whatsapp" className="w-full min-h-14 rounded-full bg-primary text-white font-semibold text-lg px-5 py-3 shadow-soft hover:bg-primary-hover transition-colors">Continuar no WhatsApp</button>
           {continueUrl && <p role="status" className="text-sm text-muted-foreground">Conclua o envio da mensagem no WhatsApp. Se a conversa não abriu, <a className="underline font-bold text-primary" href={continueUrl} target="_blank" rel="noopener noreferrer">abra por este link</a>.</p>}
         </form>
       <noscript><p className="text-sm text-muted-foreground">Se o navegador estiver sem JavaScript, informe os dados do evento diretamente no <a href={whatsappUrl(quoteTemplate)} className="underline font-bold text-primary">WhatsApp da Vero Gusto</a>.</p></noscript>
