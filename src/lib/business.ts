@@ -66,6 +66,12 @@ export function whatsappUrl(message: string) {
   return `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`
 }
 
+/** Mensagem usada no botão de contato do cabeçalho e no botão flutuante. */
+export const contactMessage = 'Olá! Vim pelo site da Vero Gusto e quero consultar disponibilidade para meu evento'
+export const contactWhatsappUrl = whatsappUrl(contactMessage)
+/** Mensagem usada na página de links (bio do Instagram). */
+export const linktreeWhatsappUrl = whatsappUrl('Olá! Quero consultar disponibilidade para meu evento.')
+
 export function minimumAdultsForDate(date: string) {
   const weekday = new Date(`${date}T12:00:00-03:00`).getUTCDay()
   return weekday === 0 || weekday === 6 ? business.minWeekend : business.minWeekday

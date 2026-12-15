@@ -5,11 +5,11 @@ export function FinalCTA() {
     <section className="py-24 md:py-32 bg-primary text-primary-foreground text-center">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-4xl mx-auto space-y-10">
-           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold uppercase text-white leading-tight drop-shadow-md">
+           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold uppercase text-white leading-tight">
              Seu evento merece ser lembrado
            </h2>
            
-           <p className="text-xl md:text-2xl font-medium text-white/90 max-w-3xl mx-auto leading-relaxed">
+           <p className="text-xl md:text-2xl font-medium text-white max-w-3xl mx-auto leading-relaxed">
              Leve uma experiência completa de pizza artesanal para seu evento em Brasília. <br className="hidden md:inline"/>
              Sem estresse. Sem improviso. Com tudo funcionando do início ao fim.
            </p>

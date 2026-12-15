@@ -1,5 +1,5 @@
 import { WhatsAppCtaButton } from "@/components/ui/whatsapp-cta-button"
-import { MapPin } from "lucide-react"
+import { MapPreview } from "@/components/ui/map-preview"
 import { business } from "@/lib/business"
 
 export function Region() {
@@ -33,6 +33,7 @@ export function Region() {
             <div className="pt-4">
               <WhatsAppCtaButton
                 data-gtm="generate_form"
+                data-placement="region"
                 size="lg"
                 className="w-full max-w-full md:w-auto h-auto min-h-20 py-4 px-6 md:px-14 text-lg md:text-2xl whitespace-normal break-words rounded-full font-display uppercase tracking-wider"
               >
@@ -43,21 +44,8 @@ export function Region() {
 
           {/* Referência da base, sem apresentar um ponto de atendimento ao público. */}
           <figure className="relative min-w-0 space-y-5">
-            <div className="relative aspect-video bg-white rounded-2xl border-4 border-foreground shadow-hard flex items-center justify-center overflow-hidden">
-               {/* Map graphic */}
-               <iframe title="Mapa de referência da base de produção da Vero Gusto"
-                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d491462.2314588756!2d-48.12676839836883!3d-15.774996780720564!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd612474a795f353%3A0x365d3e8e1af77c72!2sVero%20Gusto%20Pizzaria%20-%20Rod%C3%ADzio%20em%20Casa%20Bras%C3%ADlia!5e0!3m2!1spt-BR!2sbr!4v1775945693656!5m2!1spt-BR!2sbr"
-                 className="absolute inset-0 w-full h-full pointer-events-none"
-                 style={{ border: 0 }}
-                 allowFullScreen
-                 loading="lazy"
-                 referrerPolicy="no-referrer-when-downgrade"
-               />
-
-               <div className="relative z-10 flex flex-col items-center animate-bounce pointer-events-none">
-                  <MapPin className="w-16 h-16 text-primary fill-current drop-shadow-md" aria-hidden="true" />
-                  <div className="w-4 h-1.5 bg-black/20 rounded-full blur-[2px] mt-1" />
-               </div>
+            <div className="relative aspect-video bg-white rounded-2xl border-4 border-foreground shadow-hard overflow-hidden">
+              <MapPreview />
             </div>
             <figcaption className="text-base text-muted-foreground leading-relaxed">
               {business.productionBaseText} O atendimento acontece no local do seu evento.
