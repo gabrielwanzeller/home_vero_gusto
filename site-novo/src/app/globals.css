@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+
+
+:root {
+  /* === BASE === */
+  --background: #ffffff;
+  --foreground: #14171a;
+
+  /* === CARD === */
+  --card: #ffffff;
+  --card-foreground: #14171a;
+
+  /* === POPOVER / DROPDOWN / TOOLTIP === */
+  --popover: #ffffff;
+  --popover-foreground: #14171a;
+
+  /* === PRIMARY (Vero Gusto Red) === */
+  --primary: #DC2626; 
+  --primary-foreground: #ffffff;
+
+  /* === BRAND ACCENT (Vero Gusto Green - Details & Badges) === */
+  --brand-green: #00601F;
+  --brand-green-foreground: #ffffff;
+
+  /* === SECONDARY === */
+  --secondary: #f5f8fa;
+  --secondary-foreground: #14171a;
+
+  /* === MUTED === */
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+
+  /* === ACCENT === */
+  --accent: #f5f8fa;
+  --accent-foreground: #DC2626;
+
+  /* === DESTRUCTIVE === */
+  --destructive: #991b1b;
+  --destructive-foreground: #ffffff;
+
+  /* === BORDERS & INPUTS === */
+  --border: #e1e8ed;
+  --input: #e1e8ed;
+  --ring: #DC2626;
+
+  /* === BORDER RADIUS === */
+  --radius: 0.5rem; /* Base radius for cards, buttons will use rounded-full utility where needed */
+
+  /* === SEMANTIC COLORS === */
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+  --warning: #e2af0e;
+  --warning-foreground: #14171a;
+  --info: #1d9bf0;
+  --info-foreground: #ffffff;
+}
+
+.dark {
+  /* High contrast dark mode for bold brands */
+  --background: #09090b;
+  --foreground: #ffffff;
+  --card: #09090b;
+  --card-foreground: #ffffff;
+  --popover: #09090b;
+  --popover-foreground: #ffffff;
+  --primary: #DC2626;
+  --primary-foreground: #ffffff;
+  --brand-green: #00601F;
+  --brand-green-foreground: #ffffff;
+  --secondary: #27272a;
+  --secondary-foreground: #ffffff;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #DC2626;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #ffffff;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #DC2626;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-foreground: var(--brand-green-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Accordion Animations */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from { grid-template-rows: 0fr; }
+    to { grid-template-rows: 1fr; }
+  }
+  @keyframes accordion-up {
+    from { grid-template-rows: 1fr; }
+    to { grid-template-rows: 0fr; }
+  }
+}
+
+/* Custom utility classes for the "Bold" look */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-heading), sans-serif;
+    text-transform: uppercase;
+  }
+  .shadow-hard {
+    box-shadow: 4px 4px 0px 0px rgba(20, 23, 26, 1);
+  }
+  
+  /* Snaxx-style Red Mode Utilities */
+  .bg-brand-red {
+    background-color: var(--primary);
+    color: white;
+  }
+  
+  .text-on-red {
+    color: white;
+  }
+  
+  .border-on-red {
+    border-color: white;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+
+html { scroll-padding-top: 7rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
