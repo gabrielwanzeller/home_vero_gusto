@@ -62,8 +62,10 @@ export const faqs = [
   { question: 'Crianças pagam?', answer: business.childrenText },
   { question: 'Quais são os sabores inclusos?', answer: business.menuText },
   { question: 'Tem opção vegetariana?', answer: `Sim. ${business.vegetarianText} Informe as necessidades dos convidados ao pedir a proposta, para definirmos os sabores.` },
+  { question: 'Tem pizza sem glúten?', answer: 'Não. Nossa massa leva farinha de trigo e não temos opção sem glúten.' },
   { question: 'Vocês lavam a louça?', answer: 'Não lavamos pratos ou copos do local. Nossa equipe organiza a própria estação de trabalho e os utensílios da operação; não realizamos serviço de copa ou limpeza do local.' },
   { question: 'Qual a forma de pagamento?', answer: business.paymentText },
+  { question: 'E se faltarem convidados no dia?', answer: 'O valor cobrado é o do número de convidados contratado, mesmo que compareçam menos pessoas.' },
   { question: 'Vocês emitem nota fiscal?', answer: `Sim. ${business.invoiceText} Informe os dados para emissão ao fechar o contrato.` },
   { question: 'Quais regiões do DF e Entorno vocês atendem?', answer: `${business.coverageText} Para consultar a disponibilidade, envie a data, a quantidade de convidados, o local do evento (com bairro e cidade) e o tipo de evento. A equipe confirma a agenda e as condições de montagem no espaço informado.` },
 ] as const

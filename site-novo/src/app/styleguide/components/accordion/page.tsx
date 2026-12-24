@@ -23,7 +23,7 @@ export default function AccordionShowcase() {
                 <AccordionItem value="item-1" mode="white">
                     <AccordionTrigger>Is the dough gluten-free?</AccordionTrigger>
                     <AccordionContent>
-                    No, our traditional dough contains gluten. We do offer a gluten-free crust option upon request.
+                    No, our traditional dough contains gluten. We do not offer a gluten-free option.
                     </AccordionContent>
                 </AccordionItem>
                 <AccordionItem value="item-2" mode="white">
