@@ -5,7 +5,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata = pageMetadata(
   '/pizza-para-eventos-corporativos',
   'Rodízio de pizza para eventos corporativos em Brasília',
-  'Rodízio de pizza para confraternizações de empresa, encontros de equipe e eventos corporativos em Brasília e todo o DF. Estrutura, equipe e contrato.',
+  'Rodízio de pizza para confraternizações de empresa, encontros de equipe e eventos corporativos em Brasília e todo o DF. Estrutura, equipe, contrato e nota fiscal.',
 )
 
 const content: LandingContent = {
@@ -22,7 +22,7 @@ const content: LandingContent = {
     paragraphs: [
       'Cada evento recebe planejamento próprio: a proposta define o cardápio, a duração e a operação conforme o número de participantes e o espaço disponível.',
       `A contratação é formalizada em contrato, com escopo e condições de pagamento. ${business.paymentText}`,
-      `Empresa registrada sob o CNPJ ${business.cnpj}. ${business.coverageText}`,
+      `${business.invoiceText} Empresa registrada sob o CNPJ ${business.cnpj}. ${business.coverageText}`,
     ],
     bullets: [
       business.timingText,

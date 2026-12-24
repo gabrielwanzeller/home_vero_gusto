@@ -45,7 +45,7 @@ export function WhyUs() {
             Por que nosso rodízio está transformando eventos em <span className="text-primary">Brasília</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Nosso rodízio não é apenas comida. É uma experiência que muda o clima do evento.
+            Buffet de pizza em domicílio, com pizzaiolo e forno no local da sua festa. Nosso rodízio não é apenas comida. É uma experiência que muda o clima do evento.
           </p>
         </div>
 

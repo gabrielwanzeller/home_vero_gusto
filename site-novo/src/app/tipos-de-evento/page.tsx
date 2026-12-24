@@ -6,10 +6,13 @@ import { Footer } from '@/components/layout/footer'
 import { WhatsAppCtaButton } from '@/components/ui/whatsapp-cta-button'
 import { business } from '@/lib/business'
 
-export const metadata = pageMetadata('/tipos-de-evento', 'Pizza para aniversários e confraternizações em Brasília', 'Conheça o atendimento de rodízio de pizza para festas em casa, aniversários e confraternizações no Distrito Federal e Entorno.')
+export const metadata = pageMetadata('/tipos-de-evento', 'Pizza para festas, casamentos e empresas em Brasília', 'Rodízio de pizza para aniversários, festas infantis, 15 anos, casamentos e confraternizações no Distrito Federal e Entorno.')
 
 const events: [string, string, string?][] = [
   ['Aniversários', 'Uma operação completa para reunir família e amigos, com pizzas preparadas e servidas no local.', '/pizza-para-aniversario'],
+  ['Festas infantis', 'Pizzas salgadas e doces assadas na hora, com valor diferenciado conforme a idade das crianças.', '/pizza-para-festa-infantil'],
+  ['Festas de 15 anos', 'Rodízio com equipe própria para servir convidados de todas as idades durante a festa.', '/pizza-para-festa-de-15-anos'],
+  ['Casamentos', 'Uma recepção descontraída, com forno no local e pizzas servidas pela equipe, para até 100 convidados.', '/pizza-para-casamento'],
   ['Celebrações em família', 'Reuniões e comemorações com operação definida conforme a quantidade de convidados e o espaço disponível.'],
   ['Eventos corporativos', 'Serviço planejado para confraternizações, encontros de equipe e ações de relacionamento.', '/pizza-para-eventos-corporativos'],
   ['Eventos em casa e condomínios', 'Atendimento em casas, apartamentos, áreas gourmet e salões de condomínio, conforme a estrutura disponível.', '/rodizio-de-pizza-em-casa'],

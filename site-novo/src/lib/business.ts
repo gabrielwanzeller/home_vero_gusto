@@ -23,7 +23,9 @@ export const business = {
   includedText: 'Pratos para pizza, talheres, copos descartáveis e garçons para servir as pizzas estão incluídos.',
   extrasText: 'Bebidas e garçom exclusivo para bebidas são adicionais. Pratos e talheres para bolo e taças ficam por conta do cliente.',
   setupText: 'Precisamos de uma pia e levamos mesa de apoio. Quando utilizado o forno elétrico, é necessária alimentação 220 V e tomada dedicada de 20 A, sem adaptador.',
-  serviceText: 'Rodízio de pizza preparado no local do evento, com estrutura e equipe.',
+  serviceText: 'Buffet de pizza em domicílio, no formato rodízio: pizzaiolo, forno e equipe preparam tudo no local do evento.',
+  invoiceText: 'Emitimos nota fiscal do serviço.',
+  vegetarianText: 'O catálogo tem pizzas sem carne, como Marguerita, Quatro Queijos, Milho com gorgonzola e catupiry e Abobrinha com gorgonzola e catupiry.',
   coverageText: 'Atendemos todas as regiões do Distrito Federal e Entorno, sem taxa de deslocamento.',
   productionBaseText: 'Nossa base serve somente para produção e saída para eventos. Não recebe clientes.',
   doughText: 'Massa de longa fermentação, preparada com biga, com fermentação de até 48 horas.',
@@ -49,6 +51,8 @@ export const menuCategories = [
 ] as const
 
 export const faqs = [
+  { question: 'Como funciona o pizzaiolo em domicílio?', answer: 'O pizzaiolo e a equipe vão até o local do seu evento com forno, ingredientes e mesa de apoio, assam as pizzas na hora e servem os convidados em formato de rodízio.' },
+  { question: 'Quais tipos de evento vocês atendem?', answer: 'Aniversários, festas infantis, festas de 15 anos, casamentos, confraternizações de empresa e encontros em casa ou no condomínio.' },
   { question: 'Qual o número mínimo de pessoas?', answer: business.minimumText },
   { question: 'Qual é a capacidade de atendimento?', answer: business.capacityText },
   { question: 'O que preciso fornecer de estrutura?', answer: business.setupText },
@@ -57,8 +61,10 @@ export const faqs = [
   { question: 'Vocês fornecem pratos, talheres e garçons?', answer: `${business.includedText} ${business.extrasText}` },
   { question: 'Crianças pagam?', answer: business.childrenText },
   { question: 'Quais são os sabores inclusos?', answer: business.menuText },
+  { question: 'Tem opção vegetariana?', answer: `Sim. ${business.vegetarianText} Informe as necessidades dos convidados ao pedir a proposta, para definirmos os sabores.` },
   { question: 'Vocês lavam a louça?', answer: 'Não lavamos pratos ou copos do local. Nossa equipe organiza a própria estação de trabalho e os utensílios da operação; não realizamos serviço de copa ou limpeza do local.' },
   { question: 'Qual a forma de pagamento?', answer: business.paymentText },
+  { question: 'Vocês emitem nota fiscal?', answer: `Sim. ${business.invoiceText} Informe os dados para emissão ao fechar o contrato.` },
   { question: 'Quais regiões do DF e Entorno vocês atendem?', answer: `${business.coverageText} Para consultar a disponibilidade, envie a data, a quantidade de convidados, o local do evento (com bairro e cidade) e o tipo de evento. A equipe confirma a agenda e as condições de montagem no espaço informado.` },
 ] as const
 
