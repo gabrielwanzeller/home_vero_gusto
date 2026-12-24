@@ -53,6 +53,7 @@ export const menuCategories = [
 export const faqs = [
   { question: 'Como funciona o pizzaiolo em domicílio?', answer: 'O pizzaiolo e a equipe vão até o local do seu evento com forno, ingredientes e mesa de apoio, assam as pizzas na hora e servem os convidados em formato de rodízio.' },
   { question: 'Quais tipos de evento vocês atendem?', answer: 'Aniversários, festas infantis, festas de 15 anos, casamentos, confraternizações de empresa e encontros em casa ou no condomínio.' },
+  { question: 'Quanto custa o rodízio de pizza em casa?', answer: 'O valor é por pessoa e depende da data, do número de convidados, da duração e do cardápio. Envie esses dados e a equipe responde com uma proposta para o seu evento.' },
   { question: 'Qual o número mínimo de pessoas?', answer: business.minimumText },
   { question: 'Qual é a capacidade de atendimento?', answer: business.capacityText },
   { question: 'O que preciso fornecer de estrutura?', answer: business.setupText },

@@ -10,6 +10,7 @@ const footerLinks = [
   { href: "/tipos-de-evento", label: "Tipos de evento" },
   { href: "/rodizio-de-pizza-em-casa", label: "Rodízio em casa" },
   { href: "/pizza-para-aniversario", label: "Aniversários" },
+  { href: "/buffet-de-pizza", label: "Buffet de pizza" },
   { href: "/pizza-para-festa-infantil", label: "Festa infantil" },
   { href: "/pizza-para-festa-de-15-anos", label: "15 anos" },
   { href: "/pizza-para-casamento", label: "Casamentos" },

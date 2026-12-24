@@ -6,6 +6,7 @@ const routes: { path: string; priority: number; changeFrequency: 'monthly' | 'ye
   { path: '/orcamento', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/rodizio-de-pizza-em-casa', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/pizza-para-aniversario', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/buffet-de-pizza', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/pizza-para-festa-infantil', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/pizza-para-festa-de-15-anos', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/pizza-para-casamento', priority: 0.9, changeFrequency: 'monthly' },
